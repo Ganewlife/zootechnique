@@ -64,6 +64,7 @@ const EFarmConfig = {
       ASSIGN_ASST_MANAGER:     '/users/assign-assistant-farm-manager/',
       ASSIGN_TEAM_LEADER:      '/users/assign-team-leader/',
       ASSIGN_FARM_WORKER:      '/users/assign-farm-worker/',
+      DISMISS_OWNER:           '/users/dismiss-farm-owner/',
       DISMISS_MANAGER:         '/users/dismiss-farm-manager/',
       DISMISS_ASST_MANAGER:    '/users/dismiss-assistant-farm-manager/',
       DISMISS_TEAM_LEADER:     '/users/dismiss-team-leader/',

@@ -312,7 +312,7 @@ const EFarmAPI = {
     create(data)              { return EFarmAPI.post(EFarmConfig.ENDPOINTS.USERS.LIST, data); },
     update(id, data)          { return EFarmAPI.put(EFarmConfig.url(EFarmConfig.ENDPOINTS.USERS.BY_ID, id), data); },
     delete(id)                { return EFarmAPI.delete(EFarmConfig.url(EFarmConfig.ENDPOINTS.USERS.BY_ID, id)); },
-    assignOwner(data)         { return EFarmAPI.post(EFarmConfig.ENDPOINTS.USERS.ASSIGN_OWNER, data); },
+    assignOwner(data)         { return EFarmAPI.post(EFarmConfig.ENDPOINTS.USERS.ASSIGN_OWNER, { user_id: data }); },
     assignManager(data)       { return EFarmAPI.post(EFarmConfig.ENDPOINTS.USERS.ASSIGN_MANAGER, data); },
     assignAsstManager(data)   { return EFarmAPI.post(EFarmConfig.ENDPOINTS.USERS.ASSIGN_ASST_MANAGER, data); },
     assignTeamLeader(data)    { return EFarmAPI.post(EFarmConfig.ENDPOINTS.USERS.ASSIGN_TEAM_LEADER, data); },
