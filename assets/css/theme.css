@@ -1,0 +1,124 @@
+/* =============================================================
+   eFarm — Theme Variables
+   Module 1 · Base Design System
+   ============================================================= */
+
+:root {
+  /* ── Brand Palette ── */
+  --ef-primary:       #2d6a4f;
+  --ef-primary-dark:  #1b4332;
+  --ef-primary-light: #52b788;
+  --ef-primary-pale:  #d8f3dc;
+  --ef-primary-xpale: #f0faf3;
+
+  --ef-accent:        #d4a017;
+  --ef-accent-dark:   #a87800;
+  --ef-accent-light:  #f4d06f;
+  --ef-accent-pale:   #fff8e1;
+
+  --ef-danger:        #c0392b;
+  --ef-danger-light:  #fdecea;
+  --ef-warning:       #e67e22;
+  --ef-warning-light: #fef3e2;
+  --ef-info:          #1a5276;
+  --ef-info-light:    #d6eaf8;
+  --ef-success:       #1e8449;
+  --ef-success-light: #eafaf1;
+
+  /* ── Neutrals ── */
+  --ef-dark:          #1a1a2e;
+  --ef-gray-900:      #212529;
+  --ef-gray-700:      #495057;
+  --ef-gray-500:      #868e96;
+  --ef-gray-300:      #dee2e6;
+  --ef-gray-100:      #f8f9fa;
+  --ef-gray-50:       #fafbfc;
+  --ef-white:         #ffffff;
+
+  /* ── Sidebar ── */
+  --ef-sidebar-bg:       #1b2e25;
+  --ef-sidebar-hover:    rgba(82,183,136,.12);
+  --ef-sidebar-active:   #2d6a4f;
+  --ef-sidebar-text:     rgba(255,255,255,.75);
+  --ef-sidebar-muted:    rgba(255,255,255,.35);
+  --ef-sidebar-border:   rgba(255,255,255,.07);
+  --ef-sidebar-width:    265px;
+  --ef-sidebar-collapsed: 70px;
+
+  /* ── Topbar ── */
+  --ef-topbar-height:    62px;
+  --ef-topbar-bg:        #ffffff;
+  --ef-topbar-border:    #e9ecef;
+  --ef-topbar-shadow:    0 1px 4px rgba(0,0,0,.08);
+
+  /* ── Cards & Surfaces ── */
+  --ef-card-shadow:     0 2px 12px rgba(0,0,0,.07);
+  --ef-card-shadow-hover: 0 6px 24px rgba(0,0,0,.12);
+  --ef-card-radius:     .75rem;
+  --ef-card-radius-sm:  .5rem;
+  --ef-border-color:    #e9ecef;
+
+  /* ── Body ── */
+  --ef-body-bg:         #f4f6f8;
+  --ef-font:            'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ef-font-mono:       'Consolas', 'Monaco', monospace;
+
+  /* ── Transitions ── */
+  --ef-transition:      all .22s ease;
+  --ef-transition-fast: all .12s ease;
+}
+
+/* ── Dark Mode (future-ready) ── */
+[data-bs-theme="dark"] {
+  --ef-body-bg:       #0f1923;
+  --ef-sidebar-bg:    #0b1a14;
+  --ef-topbar-bg:     #141f2c;
+  --ef-topbar-border: #1e2d3d;
+  --ef-card-bg:       #1a2535;
+  --ef-border-color:  #1e2d3d;
+}
+
+/* ── Bootstrap Overrides ── */
+.btn-primary {
+  --bs-btn-bg:          var(--ef-primary);
+  --bs-btn-border-color:var(--ef-primary);
+  --bs-btn-hover-bg:    var(--ef-primary-dark);
+  --bs-btn-hover-border-color: var(--ef-primary-dark);
+  --bs-btn-active-bg:   var(--ef-primary-dark);
+}
+.btn-outline-primary {
+  --bs-btn-color:        var(--ef-primary);
+  --bs-btn-border-color: var(--ef-primary);
+  --bs-btn-hover-bg:     var(--ef-primary);
+  --bs-btn-hover-border-color: var(--ef-primary);
+}
+.btn-success {
+  --bs-btn-bg:           var(--ef-success);
+  --bs-btn-border-color: var(--ef-success);
+}
+.btn-warning {
+  --bs-btn-bg:           var(--ef-accent);
+  --bs-btn-border-color: var(--ef-accent);
+  --bs-btn-color:        var(--ef-white);
+  --bs-btn-hover-bg:     var(--ef-accent-dark);
+}
+.text-primary { color: var(--ef-primary) !important; }
+.bg-primary   { background-color: var(--ef-primary) !important; }
+.border-primary { border-color: var(--ef-primary) !important; }
+
+a { color: var(--ef-primary); }
+a:hover { color: var(--ef-primary-dark); }
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ef-primary-light);
+  box-shadow: 0 0 0 .2rem rgba(45,106,79,.18);
+}
+
+.badge.bg-primary { background-color: var(--ef-primary) !important; }
+
+/* ── Scrollbar global ── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ef-gray-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ef-gray-500); }

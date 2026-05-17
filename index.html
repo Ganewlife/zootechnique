@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — eFarm</title>
+  <meta name="description" content="eFarm - Système de gestion d'élevage laitier et avicole">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- DataTables -->
+  <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <!-- eFarm CSS -->
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+
+  <style>
+    .spin { animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Chart container fixe */
+    #weeklyMilkChart { max-height: 220px; }
+  </style>
+</head>
+<body data-page="dashboard">
+
+<!-- ══════════════════════════════════════════
+     LOADER GLOBAL
+══════════════════════════════════════════ -->
+<div id="page-loader">
+  <div class="text-center">
+    <div class="spinner-border text-primary mb-2" role="status"></div>
+    <div style="font-size:.85rem; color:var(--ef-gray-500);">Chargement...</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     OVERLAY MOBILE SIDEBAR
+══════════════════════════════════════════ -->
+<div id="sidebar-overlay"></div>
+
+<!-- ══════════════════════════════════════════
+     APP WRAPPER
+══════════════════════════════════════════ -->
+<div id="app-wrapper">
+
+  <!-- ════════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════ -->
+  <nav id="sidebar">
+
+    <!-- Brand -->
+    <a href="index.html" class="sidebar-brand text-decoration-none">
+      <div class="sidebar-brand-logo">🌿</div>
+      <div class="sidebar-brand-text">e<span>Farm</span></div>
+    </a>
+
+    <!-- Navigation scrollable -->
+    <div class="sidebar-nav">
+
+      <!-- ── Vue d'ensemble ── -->
+      <div class="sidebar-section-label">
+        <span class="label-text">Vue d'ensemble</span>
+      </div>
+      <ul class="nav flex-column px-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">
+            <i class="bi bi-speedometer2 nav-icon"></i>
+            <span class="nav-text">Dashboard</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- ── Module Dairy ── -->
+      <div class="sidebar-section-label mt-2">
+        <span class="label-text">🐄 Module Dairy</span>
+      </div>
+      <ul class="nav flex-column px-0">
+
+        <!-- Vaches + sous-menu -->
+        <li class="nav-item">
+          <a class="nav-link" href="#dairyCowsMenu" data-bs-toggle="collapse"
+             aria-expanded="false" aria-controls="dairyCowsMenu">
+            <i class="bi bi-heart-pulse nav-icon"></i>
+            <span class="nav-text">Animaux & Structures</span>
+            <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+          </a>
+          <div class="collapse" id="dairyCowsMenu">
+            <ul class="nav flex-column nav-sub">
+              <li><a class="nav-link" href="pages/dairy/cows.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Vaches</span>
+                <span class="nav-badge">CRUD</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/breeds.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Races</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/barns.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Étables & Parcs</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/movements.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Mouvements</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- Production -->
+        <li class="nav-item">
+          <a class="nav-link" href="#dairyRecordsMenu" data-bs-toggle="collapse"
+             aria-expanded="false" aria-controls="dairyRecordsMenu">
+            <i class="bi bi-clipboard-data nav-icon"></i>
+            <span class="nav-text">Enregistrements</span>
+            <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+          </a>
+          <div class="collapse" id="dairyRecordsMenu">
+            <ul class="nav flex-column nav-sub">
+              <li><a class="nav-link" href="pages/dairy/milk.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Production Lait</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/weight.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Pesées</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/heat.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Chaleurs</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/insemination.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Inséminations</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/inseminator.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Inséminateurs</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/pregnancy.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Gestations</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/lactation.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Lactations</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/quarantine.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Quarantaine</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/dairy/culling.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Réforme</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="pages/dairy/inventory.html">
+            <i class="bi bi-box-seam nav-icon"></i>
+            <span class="nav-text">Inventaire Dairy</span>
+            <span class="nav-badge">GET</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- ── Module Poultry ── -->
+      <div class="sidebar-section-label mt-2">
+        <span class="label-text">🐔 Module Poultry</span>
+      </div>
+      <ul class="nav flex-column px-0">
+
+        <li class="nav-item">
+          <a class="nav-link" href="#poultryMenu" data-bs-toggle="collapse"
+             aria-expanded="false" aria-controls="poultryMenu">
+            <i class="bi bi-grid-3x3 nav-icon"></i>
+            <span class="nav-text">Gestion Troupeaux</span>
+            <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+          </a>
+          <div class="collapse" id="poultryMenu">
+            <ul class="nav flex-column nav-sub">
+              <li><a class="nav-link" href="pages/poultry/flocks.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Troupeaux</span>
+                <span class="nav-badge">CRUD</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/poultry/housing.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Hébergements</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/poultry/breeds.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Races & Infos</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/poultry/sources.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Sources d'Achat</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#poultryOpsMenu" data-bs-toggle="collapse"
+             aria-expanded="false" aria-controls="poultryOpsMenu">
+            <i class="bi bi-calendar-check nav-icon"></i>
+            <span class="nav-text">Opérations</span>
+            <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+          </a>
+          <div class="collapse" id="poultryOpsMenu">
+            <ul class="nav flex-column nav-sub">
+              <li><a class="nav-link" href="pages/poultry/eggs.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Collecte Œufs</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/poultry/movements.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Mouvements</span>
+              </a></li>
+              <li><a class="nav-link" href="pages/poultry/inspections.html">
+                <i class="bi bi-dot"></i><span class="nav-text">Inspections</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="pages/poultry/inventory.html">
+            <i class="bi bi-box-seam nav-icon"></i>
+            <span class="nav-text">Inventaire Poultry</span>
+            <span class="nav-badge">GET</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- ── Utilisateurs ── -->
+      <div class="sidebar-section-label mt-2">
+        <span class="label-text">👥 Administration</span>
+      </div>
+      <ul class="nav flex-column px-0">
+        <li class="nav-item">
+          <a class="nav-link" href="pages/users/list.html">
+            <i class="bi bi-people nav-icon"></i>
+            <span class="nav-text">Comptes</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="pages/users/roles.html">
+            <i class="bi bi-shield-check nav-icon"></i>
+            <span class="nav-text">Rôles & Permissions</span>
+          </a>
+        </li>
+      </ul>
+
+    </div><!-- end sidebar-nav -->
+
+    <!-- Utilisateur connecté -->
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="sidebar-user-avatar" id="sidebarUserInitials">G</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebarUserName">Ganiou Djima</div>
+          <div class="sidebar-user-role" id="sidebarUserRole">Farm Owner</div>
+        </div>
+        <i class="bi bi-three-dots-vertical ms-auto text-white-50 d-none d-xl-block"></i>
+      </div>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Mon Profil</a></li>
+        <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Paramètres</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">
+          <i class="bi bi-box-arrow-right me-2"></i>Déconnexion
+        </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       CONTENU PRINCIPAL
+  ════════════════════════════════════════ -->
+  <div id="main-wrapper">
+
+    <!-- ── TOPBAR ── -->
+    <header id="topbar">
+      <!-- Toggle sidebar -->
+      <button id="sidebar-toggle" type="button"
+              data-bs-toggle="tooltip" title="Réduire/Agrandir le menu">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <!-- Bouton mobile -->
+      <button id="mobile-sidebar-toggle" type="button"
+              class="d-lg-none topbar-btn" style="display:none!important;">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <!-- Titre page -->
+      <div class="topbar-page-title">
+        <h4 id="page-title">Dashboard</h4>
+        <nav id="page-breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item active">Dashboard</li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Actions topbar -->
+      <div class="topbar-actions">
+        <!-- Recherche globale -->
+        <div class="topbar-search d-none d-md-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" id="globalSearch" placeholder="Rechercher… (Ctrl+K)">
+        </div>
+
+        <div class="topbar-divider"></div>
+
+        <!-- Refresh -->
+        <button class="topbar-btn" id="refreshDashboard"
+                data-bs-toggle="tooltip" title="Actualiser">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+
+        <!-- Thème -->
+        <button class="topbar-btn" id="themeToggle"
+                data-bs-toggle="tooltip" title="Changer le thème">
+          <i class="bi bi-moon"></i>
+        </button>
+
+        <!-- Notifications -->
+        <button class="topbar-btn" data-bs-toggle="tooltip" title="Notifications">
+          <i class="bi bi-bell"></i>
+          <span class="badge-dot" id="notifBadge" style="display:none;"></span>
+        </button>
+
+        <div class="topbar-divider"></div>
+
+        <!-- Utilisateur topbar -->
+        <div class="dropdown">
+          <div class="topbar-user" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="topbar-user-avatar" id="topbarUserInitials">G</div>
+            <span class="topbar-user-name" id="topbarUserName">Ganiou</span>
+            <i class="bi bi-chevron-down ms-1" style="font-size:.7rem;"></i>
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li class="px-3 py-2 border-bottom">
+              <div class="fw-600" style="font-size:.85rem;" id="dropdownUserName">Ganiou Djima</div>
+              <div class="text-muted" style="font-size:.75rem;" id="dropdownUserRole">Farm Owner</div>
+            </li>
+            <li><a class="dropdown-item py-2" href="#">
+              <i class="bi bi-person-circle me-2 text-primary"></i>Mon Profil
+            </a></li>
+            <li><a class="dropdown-item py-2" href="#">
+              <i class="bi bi-gear me-2 text-secondary"></i>Paramètres
+            </a></li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><a class="dropdown-item py-2 text-danger" href="#" id="logoutBtn">
+              <i class="bi bi-box-arrow-right me-2"></i>Déconnexion
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── CONTENU PAGE ── -->
+    <main id="page-content">
+
+      <!-- DASHBOARD -->
+      <!-- ╔══════════════════════════════════════════╗
+           ║  SECTION STATS — 8 endpoints dashboard  ║
+           ╚══════════════════════════════════════════╝ -->
+
+      <!-- Alerte système -->
+      <div class="ef-alert ef-alert-warning" id="systemAlert" style="display:none;">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <div id="systemAlertText"></div>
+      </div>
+
+      <!-- Titre section -->
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h5 class="fw-bold mb-0">🐄 Module Dairy — Indicateurs</h5>
+          <small class="text-muted">
+            <span class="endpoint-tag method-get">GET /dairy/admin/dashboard/*</span>
+          </small>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-secondary" id="refreshDashboard">
+            <i class="bi bi-arrow-clockwise me-1"></i>Actualiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Row 1 — Dairy Structure -->
+      <div class="row g-3 mb-3 stagger-children">
+        <!-- Total Vaches -->
+        <div class="col-6 col-md-3 fade-in-up">
+          <div class="ef-stat-card" data-icon-bg="🐄">
+            <div class="stat-card-bg-icon">🐄</div>
+            <div class="stat-label">Total Vaches</div>
+            <div class="stat-value" id="stat-total-cows">
+              <span class="spinner-border spinner-border-sm text-success"></span>
+            </div>
+            <div class="stat-api-tag">/dashboard/total-alive-cows</div>
+          </div>
+        </div>
+        <!-- Femelles -->
+        <div class="col-6 col-md-3 fade-in-up">
+          <div class="ef-stat-card border-warning">
+            <div class="stat-card-bg-icon">♀</div>
+            <div class="stat-label">Femelles Vivantes</div>
+            <div class="stat-value" id="stat-female-cows">—</div>
+            <div class="stat-api-tag">/dashboard/total-alive-female-cows</div>
+          </div>
+        </div>
+        <!-- Mâles -->
+        <div class="col-6 col-md-3 fade-in-up">
+          <div class="ef-stat-card border-secondary">
+            <div class="stat-card-bg-icon">♂</div>
+            <div class="stat-label">Mâles Vivants</div>
+            <div class="stat-value" id="stat-male-cows">—</div>
+            <div class="stat-api-tag">/dashboard/total-alive-male-cows</div>
+          </div>
+        </div>
+        <!-- Gestantes -->
+        <div class="col-6 col-md-3 fade-in-up">
+          <div class="ef-stat-card border-info">
+            <div class="stat-card-bg-icon">🤱</div>
+            <div class="stat-label">Gestantes</div>
+            <div class="stat-value" id="stat-pregnant-cows">—</div>
+            <div class="stat-api-tag">/dashboard/pregnant-cows</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Row 2 — Production -->
+      <div class="row g-3 mb-4 stagger-children">
+        <div class="col-6 col-sm-4 col-md-3 fade-in-up">
+          <div class="ef-stat-card">
+            <div class="stat-card-bg-icon">💧</div>
+            <div class="stat-label">En Lactation</div>
+            <div class="stat-value" id="stat-lactating-cows">—</div>
+            <div class="stat-api-tag">/dashboard/lactating-cows</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 fade-in-up">
+          <div class="ef-stat-card border-warning">
+            <div class="stat-card-bg-icon">🥛</div>
+            <div class="stat-label">Traites Auj.</div>
+            <div class="stat-value" id="stat-milked-cows">—</div>
+            <div class="stat-api-tag">/dashboard/milked-cows</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 fade-in-up">
+          <div class="ef-stat-card border-success">
+            <div class="stat-card-bg-icon">🥛</div>
+            <div class="stat-label">Lait Jour (L)</div>
+            <div class="stat-value" id="stat-daily-milk">—</div>
+            <div class="stat-api-tag">/dashboard/daily-milk-production</div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-12 col-md-3 fade-in-up">
+          <div class="ef-stat-card border-danger">
+            <div class="stat-card-bg-icon">🐔</div>
+            <div class="stat-label">Total Volailles</div>
+            <div class="stat-value" id="stat-total-birds">—</div>
+            <div class="stat-api-tag">/poultry/flocks/</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Poultry rapides -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+          <div class="ef-stat-card border-warning">
+            <div class="stat-card-bg-icon">🥚</div>
+            <div class="stat-label">Œufs Auj.</div>
+            <div class="stat-value" id="stat-daily-eggs">—</div>
+            <div class="stat-api-tag">/poultry/egg-collection/</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="ef-stat-card">
+            <div class="stat-card-bg-icon">🏡</div>
+            <div class="stat-label">Troupeaux Actifs</div>
+            <div class="stat-value" id="stat-active-flocks">—</div>
+            <div class="stat-api-tag">/poultry/flocks/</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="ef-stat-card border-info">
+            <div class="stat-card-bg-icon">📊</div>
+            <div class="stat-label">Modules Actifs</div>
+            <div class="stat-value">6</div>
+            <div class="stat-api-tag">200 endpoints total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graphiques + Événements -->
+      <div class="row g-3 mb-4">
+
+        <!-- Graphique Production semaine -->
+        <div class="col-12 col-xl-7">
+          <div class="ef-card h-100">
+            <div class="card-header">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-bar-chart-fill text-primary"></i>
+                <h6 class="card-title mb-0">Production Laitière — 7 derniers jours</h6>
+              </div>
+              <span class="endpoint-tag method-get">GET /dashboard/weekly-milk-chart-data</span>
+            </div>
+            <div class="card-body">
+              <div class="ef-chart-container" style="height:220px;">
+                <canvas id="weeklyMilkChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Événements récents -->
+        <div class="col-12 col-xl-5">
+          <div class="ef-card h-100">
+            <div class="card-header">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-activity text-primary"></i>
+                <h6 class="card-title mb-0">Événements Récents</h6>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary" style="font-size:.75rem; padding:3px 10px;">
+                Tout voir
+              </button>
+            </div>
+            <div class="card-body">
+              <div id="recent-events" class="ef-timeline">
+                <div class="ef-loading">
+                  <div class="spinner-border spinner-border-sm"></div>
+                  <small>Chargement...</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Raccourcis rapides modules -->
+      <div class="row g-3 mb-4">
+        <div class="col-12">
+          <div class="ef-card">
+            <div class="card-header">
+              <h6 class="card-title mb-0">
+                <i class="bi bi-grid me-2 text-primary"></i>Accès Rapide aux Modules
+              </h6>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <!-- Dairy -->
+                <div class="col-6 col-sm-4 col-md-2">
+                  <a href="pages/dairy/cows.html" class="text-decoration-none">
+                    <div class="text-center p-3 rounded-3 border border-2"
+                         style="border-color:var(--ef-primary-pale)!important; transition:all .2s;"
+                         onmouseover="this.style.background='var(--ef-primary-xpale)'"
+                         onmouseout="this.style.background=''">
+                      <div style="font-size:2rem;">🐄</div>
+                      <div style="font-size:.78rem; font-weight:600; color:var(--ef-primary); margin-top:4px;">Vaches</div>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2">
+                  <a href="pages/dairy/milk.html" class="text-decoration-none">
+                    <div class="text-center p-3 rounded-3 border border-2"
+                         style="border-color:var(--ef-primary-pale)!important; transition:all .2s;"
+                         onmouseover="this.style.background='var(--ef-primary-xpale)'"
+                         onmouseout="this.style.background=''">
+                      <div style="font-size:2rem;">🥛</div>
+                      <div style="font-size:.78rem; font-weight:600; color:var(--ef-primary); margin-top:4px;">Lait</div>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2">
+                  <a href="pages/dairy/insemination.html" class="text-decoration-none">
+                    <div class="text-center p-3 rounded-3 border border-2"
+                         style="border-color:var(--ef-primary-pale)!important; transition:all .2s;"
+                         onmouseover="this.style.background='var(--ef-primary-xpale)'"
+                         onmouseout="this.style.background=''">
+                      <div style="font-size:2rem;">🧬</div>
+                      <div style="font-size:.78rem; font-weight:600; color:var(--ef-primary); margin-top:4px;">Insémination</div>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2">
+                  <a href="pages/poultry/flocks.html" class="text-decoration-none">
+                    <div class="text-center p-3 rounded-3 border border-2"
+                         style="border-color:var(--ef-primary-pale)!important; transition:all .2s;"
+                         onmouseover="this.style.background='var(--ef-primary-xpale)'"
+                         onmouseout="this.style.background=''">
+                      <div style="font-size:2rem;">🐔</div>
+                      <div style="font-size:.78rem; font-weight:600; color:var(--ef-primary); margin-top:4px;">Troupeaux</div>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2">
+                  <a href="pages/poultry/eggs.html" class="text-decoration-none">
+                    <div class="text-center p-3 rounded-3 border border-2"
+                         style="border-color:var(--ef-primary-pale)!important; transition:all .2s;"
+                         onmouseover="this.style.background='var(--ef-primary-xpale)'"
+                         onmouseout="this.style.background=''">
+                      <div style="font-size:2rem;">🥚</div>
+                      <div style="font-size:.78rem; font-weight:600; color:var(--ef-primary); margin-top:4px;">Œufs</div>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2">
+                  <a href="pages/users/list.html" class="text-decoration-none">
+                    <div class="text-center p-3 rounded-3 border border-2"
+                         style="border-color:var(--ef-primary-pale)!important; transition:all .2s;"
+                         onmouseover="this.style.background='var(--ef-primary-xpale)'"
+                         onmouseout="this.style.background=''">
+                      <div style="font-size:2rem;">👥</div>
+                      <div style="font-size:.78rem; font-weight:600; color:var(--ef-primary); margin-top:4px;">Utilisateurs</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main><!-- end page-content -->
+
+    <!-- ════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════ -->
+    <footer id="main-footer">
+      <div class="d-flex align-items-center gap-2">
+        <span class="footer-brand">eFarm</span>
+        <span class="footer-text">© 2025 · Système de gestion d'élevage</span>
+      </div>
+      <div class="footer-links d-none d-md-flex">
+        <a href="#">Documentation</a>
+        <a href="#">Support</a>
+        <a href="#">API Swagger</a>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="footer-version">v1.0.0</span>
+        <span class="footer-text d-none d-sm-inline">
+          Django REST · 200 endpoints
+        </span>
+      </div>
+    </footer>
+
+  </div><!-- end main-wrapper -->
+</div><!-- end app-wrapper -->
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap 5 Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- DataTables -->
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- SheetJS (Excel export) -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<!-- jsPDF + AutoTable (PDF export) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<!-- eFarm JS -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/export.js"></script>
+<script src="assets/js/modules/auth.js"></script>
+<script src="assets/js/modules/dashboard.js"></script>
+<!-- Modules supplémentaires (inclus pour les autres pages) -->
+<script>
+  // Stub pour modules non encore chargés (éviter erreurs console)
+  window.EFarmDairy = window.EFarmDairy || { initCows(){}, initBarns(){}, initBreeds(){}, initMovements(){} };
+  window.EFarmDairyRecords = window.EFarmDairyRecords || {
+    initMilk(){}, initWeight(){}, initHeat(){},
+    initInsemination(){}, initInseminator(){},
+    initPregnancy(){}, initLactation(){},
+    initQuarantine(){}, initCulling(){}
+  };
+  window.EFarmDairyInventory = window.EFarmDairyInventory || { init(){} };
+  window.EFarmPoultry = window.EFarmPoultry || {
+    initFlocks(){}, initHousing(){}, initEggs(){},
+    initBreeds(){}, initMovements(){}, initInspections(){}, initSources(){}
+  };
+  window.EFarmPoultryInventory = window.EFarmPoultryInventory || { init(){} };
+  window.EFarmUsers = window.EFarmUsers || { initList(){}, initRoles(){} };
+</script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

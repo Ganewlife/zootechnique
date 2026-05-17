@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rôles &amp; Permissions — eFarm</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../../assets/css/theme.css" rel="stylesheet">
+  <link href="../../assets/css/app.css" rel="stylesheet">
+</head>
+<body data-page="users-roles">
+<div id="page-loader"><div class="text-center"><div class="spinner-border text-primary mb-2"></div></div></div>
+<div id="sidebar-overlay"></div>
+<div id="app-wrapper">
+  <nav id="sidebar">
+    <a href="../../index.html" class="sidebar-brand text-decoration-none"><div class="sidebar-brand-logo">🌿</div><div class="sidebar-brand-text">e<span>Farm</span></div></a>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label"><span class="label-text">Vue d'ensemble</span></div>
+      <ul class="nav flex-column px-0"><li><a class="nav-link" href="../../index.html"><i class="bi bi-speedometer2 nav-icon"></i><span class="nav-text">Dashboard</span></a></li></ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">🐄 Dairy</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="../../pages/dairy/cows.html"><i class="bi bi-heart-pulse nav-icon"></i><span class="nav-text">Vaches</span></a></li>
+        <li><a class="nav-link" href="../../pages/dairy/milk.html"><i class="bi bi-clipboard-data nav-icon"></i><span class="nav-text">Enregistrements</span></a></li>
+        <li><a class="nav-link" href="../../pages/dairy/inventory.html"><i class="bi bi-box-seam nav-icon"></i><span class="nav-text">Inventaire Dairy</span><span class="nav-badge">GET</span></a></li>
+      </ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">🐔 Poultry</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="../../pages/poultry/flocks.html"><i class="bi bi-grid-3x3 nav-icon"></i><span class="nav-text">Troupeaux</span></a></li>
+        <li><a class="nav-link" href="../../pages/poultry/eggs.html"><i class="bi bi-egg nav-icon"></i><span class="nav-text">Collecte Œufs</span></a></li>
+        <li><a class="nav-link" href="../../pages/poultry/inventory.html"><i class="bi bi-box-seam nav-icon"></i><span class="nav-text">Inventaire Poultry</span><span class="nav-badge">GET</span></a></li>
+      </ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">👥 Administration</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="list.html"><i class="bi bi-people nav-icon"></i><span class="nav-text">Comptes</span></a></li>
+        <li><a class="nav-link active" href="roles.html"><i class="bi bi-shield-check nav-icon"></i><span class="nav-text">Rôles &amp; Permissions</span></a></li>
+      </ul>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user dropdown-toggle" data-bs-toggle="dropdown"><div class="sidebar-user-avatar" id="sidebarUserInitials">G</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebarUserName">—</div><div class="sidebar-user-role" id="sidebarUserRole">—</div></div></div>
+      <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li></ul>
+    </div>
+  </nav>
+
+  <div id="main-wrapper">
+    <header id="topbar">
+      <button id="sidebar-toggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-page-title">
+        <h4 id="page-title">Rôles &amp; Permissions</h4>
+        <nav id="page-breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../index.html">Accueil</a></li><li class="breadcrumb-item">Administration</li><li class="breadcrumb-item active">Rôles</li></ol></nav>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="themeToggle"><i class="bi bi-moon"></i></button>
+        <div class="dropdown"><div class="topbar-user" data-bs-toggle="dropdown"><div class="topbar-user-avatar" id="topbarUserInitials">G</div><span class="topbar-user-name d-none d-md-inline" id="topbarUserName">—</span></div>
+        <ul class="dropdown-menu dropdown-menu-end shadow"><li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li></ul></div>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <!-- En-tête -->
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+        <div>
+          <h5 class="fw-bold mb-1">🛡️ Rôles &amp; Permissions</h5>
+          <p class="text-muted mb-2" style="font-size:.875rem;">
+            eFarm utilise 5 niveaux de rôles. L'assignation se fait via les endpoints dédiés. Un utilisateur ne peut avoir qu'un seul rôle à la fois.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="endpoint-tag method-post">POST /users/assign-farm-owner/</span>
+            <span class="endpoint-tag method-post">POST /users/assign-farm-manager/</span>
+            <span class="endpoint-tag method-post">POST /users/assign-assistant-farm-manager/</span>
+            <span class="endpoint-tag method-post">POST /users/assign-farm-team-leader/</span>
+            <span class="endpoint-tag method-post">POST /users/assign-farm-worker/</span>
+          </div>
+        </div>
+        <a href="list.html" class="btn btn-outline-primary"><i class="bi bi-people me-1"></i>Gérer les Comptes</a>
+      </div>
+
+      <!-- Cards rôles -->
+      <div class="row g-3 mb-5" id="roleCardsGrid">
+        <div class="col-12 text-center py-4"><div class="spinner-border text-primary"></div></div>
+      </div>
+
+      <!-- Matrice de permissions -->
+      <h5 class="fw-bold mb-3">📊 Matrice des Permissions par Module</h5>
+      <div class="ef-card">
+        <div class="card-body p-0">
+          <div class="ef-table-wrap">
+            <table class="table ef-table mb-0 text-center" style="min-width:750px;">
+              <thead>
+                <tr>
+                  <th class="text-start" style="min-width:200px;">Fonctionnalité</th>
+                  <th>👑 Owner</th>
+                  <th>🎖️ Manager</th>
+                  <th>📋 Assistant</th>
+                  <th>🔑 Leader</th>
+                  <th>👷 Worker</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Dairy -->
+                <tr class="table-light"><td class="text-start fw-600" colspan="6">🐄 Module Dairy</td></tr>
+                <tr>
+                  <td class="text-start ps-4">Consultation vaches</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Ajouter/Modifier vaches</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>⚡</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Supprimer vaches</td>
+                  <td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Saisie traites (lait)</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Inséminations / Gestations</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>⚡</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Quarantaine / Réforme</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Inventaire Dairy (lecture)</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td>
+                </tr>
+                <!-- Poultry -->
+                <tr class="table-light"><td class="text-start fw-600" colspan="6">🐔 Module Poultry</td></tr>
+                <tr>
+                  <td class="text-start ps-4">Consultation troupeaux</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Ajouter/Modifier troupeaux</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>⚡</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Collecte œufs</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Inspections sanitaires</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>⚡</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Inventaire Poultry (lecture)</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td>
+                </tr>
+                <!-- Admin -->
+                <tr class="table-light"><td class="text-start fw-600" colspan="6">👥 Administration</td></tr>
+                <tr>
+                  <td class="text-start ps-4">Créer des comptes</td>
+                  <td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Assigner des rôles</td>
+                  <td>✅</td><td>⚡</td><td>❌</td><td>❌</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Configuration système</td>
+                  <td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td>
+                </tr>
+                <!-- Rapports -->
+                <tr class="table-light"><td class="text-start fw-600" colspan="6">📊 Rapports &amp; Exports</td></tr>
+                <tr>
+                  <td class="text-start ps-4">Export CSV / Excel</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td>
+                </tr>
+                <tr>
+                  <td class="text-start ps-4">Export PDF</td>
+                  <td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-3 py-2 border-top d-flex gap-3 flex-wrap" style="font-size:.8rem; color:var(--ef-gray-500);">
+            <span>✅ Accès complet</span>
+            <span>⚡ Accès limité / conditionnel</span>
+            <span>❌ Accès refusé</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="main-footer">
+      <div class="d-flex align-items-center gap-2"><span class="footer-brand">eFarm</span><span class="footer-text">© 2025 · Administration</span></div>
+      <span class="footer-version">v1.0.0</span>
+    </footer>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/api.js"></script>
+<script src="../../assets/js/export.js"></script>
+<script src="../../assets/js/modules/auth.js"></script>
+<script src="../../assets/js/modules/dashboard.js"></script>
+<script src="../../assets/js/modules/dairy.js"></script>
+<script src="../../assets/js/modules/dairy-records.js"></script>
+<script src="../../assets/js/modules/poultry.js"></script>
+<script src="../../assets/js/modules/users.js"></script>
+<script>
+window.EFarmDairyInventory={init(){}};
+window.EFarmPoultryInventory={init(){}};
+</script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

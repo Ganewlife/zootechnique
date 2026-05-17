@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comptes Utilisateurs — eFarm</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link href="../../assets/css/theme.css" rel="stylesheet">
+  <link href="../../assets/css/app.css" rel="stylesheet">
+</head>
+<body data-page="users-list">
+<div id="page-loader"><div class="text-center"><div class="spinner-border text-primary mb-2"></div></div></div>
+<div id="sidebar-overlay"></div>
+<div id="app-wrapper">
+  <nav id="sidebar">
+    <a href="../../index.html" class="sidebar-brand text-decoration-none"><div class="sidebar-brand-logo">🌿</div><div class="sidebar-brand-text">e<span>Farm</span></div></a>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label"><span class="label-text">Vue d'ensemble</span></div>
+      <ul class="nav flex-column px-0"><li><a class="nav-link" href="../../index.html"><i class="bi bi-speedometer2 nav-icon"></i><span class="nav-text">Dashboard</span></a></li></ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">🐄 Dairy</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="../../pages/dairy/cows.html"><i class="bi bi-heart-pulse nav-icon"></i><span class="nav-text">Vaches</span></a></li>
+        <li><a class="nav-link" href="../../pages/dairy/milk.html"><i class="bi bi-clipboard-data nav-icon"></i><span class="nav-text">Enregistrements</span></a></li>
+        <li><a class="nav-link" href="../../pages/dairy/inventory.html"><i class="bi bi-box-seam nav-icon"></i><span class="nav-text">Inventaire Dairy</span><span class="nav-badge">GET</span></a></li>
+      </ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">🐔 Poultry</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="../../pages/poultry/flocks.html"><i class="bi bi-grid-3x3 nav-icon"></i><span class="nav-text">Troupeaux</span></a></li>
+        <li><a class="nav-link" href="../../pages/poultry/eggs.html"><i class="bi bi-egg nav-icon"></i><span class="nav-text">Collecte Œufs</span></a></li>
+        <li><a class="nav-link" href="../../pages/poultry/inventory.html"><i class="bi bi-box-seam nav-icon"></i><span class="nav-text">Inventaire Poultry</span><span class="nav-badge">GET</span></a></li>
+      </ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">👥 Administration</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link active" href="list.html"><i class="bi bi-people nav-icon"></i><span class="nav-text">Comptes</span></a></li>
+        <li><a class="nav-link" href="roles.html"><i class="bi bi-shield-check nav-icon"></i><span class="nav-text">Rôles &amp; Permissions</span></a></li>
+      </ul>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user dropdown-toggle" data-bs-toggle="dropdown"><div class="sidebar-user-avatar" id="sidebarUserInitials">G</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebarUserName">—</div><div class="sidebar-user-role" id="sidebarUserRole">—</div></div></div>
+      <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li></ul>
+    </div>
+  </nav>
+
+  <div id="main-wrapper">
+    <header id="topbar">
+      <button id="sidebar-toggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-page-title">
+        <h4 id="page-title">Comptes Utilisateurs</h4>
+        <nav id="page-breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../index.html">Accueil</a></li><li class="breadcrumb-item">Administration</li><li class="breadcrumb-item active">Comptes</li></ol></nav>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="themeToggle"><i class="bi bi-moon"></i></button>
+        <div class="dropdown"><div class="topbar-user" data-bs-toggle="dropdown"><div class="topbar-user-avatar" id="topbarUserInitials">G</div><span class="topbar-user-name d-none d-md-inline" id="topbarUserName">—</span></div>
+        <ul class="dropdown-menu dropdown-menu-end shadow"><li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li></ul></div>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <!-- En-tête -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+          <h5 class="fw-bold mb-1">👥 Gestion des Comptes</h5>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="endpoint-tag method-get">GET /users/users/</span>
+            <span class="endpoint-tag method-post">POST /users/users/</span>
+            <span class="endpoint-tag method-put">PUT /users/users/{id}/</span>
+            <span class="endpoint-tag method-delete">DELETE /users/users/{id}/</span>
+          </div>
+        </div>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <div class="export-toolbar" id="exportUsers">
+            <button class="btn btn-export-csv" data-action="export-csv"><i class="bi bi-filetype-csv"></i> CSV</button>
+            <button class="btn btn-export-excel" data-action="export-excel"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+            <button class="btn btn-export-pdf" data-action="export-pdf"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+          </div>
+          <span class="text-muted" style="font-size:.85rem;">Total : <strong id="userCount">—</strong></span>
+          <button class="btn btn-primary" id="addUserBtn"><i class="bi bi-person-plus-fill me-1"></i>Nouvel Utilisateur</button>
+        </div>
+      </div>
+
+      <!-- Cards stats rôles -->
+      <div class="row g-3 mb-4" id="roleStatsRow">
+        <div class="col-6 col-md-4 col-lg">
+          <div class="ef-stat-card" style="border-left:4px solid var(--ef-accent);">
+            <div class="stat-icon">👑</div>
+            <div><div class="stat-label">Farm Owners</div><div class="stat-value" id="statOwner">—</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+          <div class="ef-stat-card" style="border-left:4px solid var(--ef-primary);">
+            <div class="stat-icon">🎖️</div>
+            <div><div class="stat-label">Managers</div><div class="stat-value" id="statManager">—</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+          <div class="ef-stat-card" style="border-left:4px solid var(--ef-info);">
+            <div class="stat-icon">📋</div>
+            <div><div class="stat-label">Assistants</div><div class="stat-value" id="statAssistant">—</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+          <div class="ef-stat-card" style="border-left:4px solid var(--ef-success);">
+            <div class="stat-icon">🔑</div>
+            <div><div class="stat-label">Team Leaders</div><div class="stat-value" id="statLeader">—</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+          <div class="ef-stat-card" style="border-left:4px solid var(--ef-gray-500);">
+            <div class="stat-icon">👷</div>
+            <div><div class="stat-label">Workers</div><div class="stat-value" id="statWorker">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table utilisateurs -->
+      <div class="ef-card">
+        <div class="card-body p-0">
+          <div id="usersTableWrap" class="ef-table-wrap">
+            <table class="table ef-table mb-0" id="usersTable">
+              <thead>
+                <tr>
+                  <th>Utilisateur</th>
+                  <th>Email</th>
+                  <th>Rôle</th>
+                  <th>Statut</th>
+                  <th>Inscription</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="main-footer">
+      <div class="d-flex align-items-center gap-2"><span class="footer-brand">eFarm</span><span class="footer-text">© 2025 · Administration</span></div>
+      <span class="footer-version">v1.0.0</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ══ MODAL UTILISATEUR ══ -->
+<div class="modal fade" id="userModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-person-circle me-2"></i><span id="userModalTitle">Nouvel Utilisateur</span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="userForm" novalidate>
+          <div class="ef-section-divider">Identité</div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="ef-form-label required">Prénom</label>
+              <input type="text" class="form-control" name="first_name" id="userFirstName" required placeholder="Ganiou">
+            </div>
+            <div class="col-md-6">
+              <label class="ef-form-label required">Nom</label>
+              <input type="text" class="form-control" name="last_name" id="userLastName" required placeholder="Djima">
+            </div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6">
+              <label class="ef-form-label required">Email</label>
+              <input type="email" class="form-control" name="email" required placeholder="utilisateur@efarm.bj">
+            </div>
+            <div class="col-md-6">
+              <label class="ef-form-label required">Nom d'utilisateur</label>
+              <div class="input-group">
+                <input type="text" class="form-control" name="username" id="userUsername" required placeholder="ganiou.d">
+                <button type="button" class="btn btn-outline-secondary" onclick="EFarmUsers._genUsername()">
+                  <i class="bi bi-arrow-repeat"></i>
+                </button>
+              </div>
+              <div class="form-text">
+                <span class="endpoint-tag method-post" style="font-size:.7rem;">POST /users/generate-username/</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ef-section-divider" id="passwordDivider">Mot de passe</div>
+          <div class="row g-3" id="passwordFields">
+            <div class="col-md-6">
+              <label class="ef-form-label required">Mot de passe</label>
+              <div class="input-group">
+                <input type="password" class="form-control" name="password" id="userPassword" placeholder="••••••••">
+                <button type="button" class="btn btn-outline-secondary" onclick="EFarmAuth.togglePwd('userPassword',this)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="ef-form-label required">Confirmer le mot de passe</label>
+              <input type="password" class="form-control" name="re_password" placeholder="••••••••">
+            </div>
+          </div>
+
+          <div class="ef-section-divider">Paramètres du compte</div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="ef-form-label">Statut</label>
+              <select class="form-select" name="is_active">
+                <option value="true">Actif</option>
+                <option value="false">Inactif</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="ef-form-label">Téléphone</label>
+              <input type="tel" class="form-control" name="phone" placeholder="+229 ...">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="submit" form="userForm" class="btn btn-primary" id="saveUserBtn">
+          <i class="bi bi-check-lg me-1"></i>Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL RÔLE ══ -->
+<div class="modal fade" id="roleModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-shield-check me-2"></i>Gestion du Rôle</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <div class="fw-600" id="roleModalUserName">—</div>
+          <div class="mt-1">Rôle actuel : <span id="roleModalCurrentRole">—</span></div>
+        </div>
+        <hr>
+        <p class="text-muted mb-3" style="font-size:.85rem;">Sélectionnez un rôle à assigner ou retirer :</p>
+        <div id="roleCardList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/api.js"></script>
+<script src="../../assets/js/export.js"></script>
+<script src="../../assets/js/modules/auth.js"></script>
+<script src="../../assets/js/modules/dashboard.js"></script>
+<script src="../../assets/js/modules/dairy.js"></script>
+<script src="../../assets/js/modules/dairy-records.js"></script>
+<script src="../../assets/js/modules/poultry.js"></script>
+<script src="../../assets/js/modules/users.js"></script>
+<script>
+window.EFarmDairyInventory={init(){}};
+window.EFarmPoultryInventory={init(){}};
+
+// Ajout helper gen username
+EFarmUsers._genUsername = function() {
+  const fn = $('#userFirstName').val().trim();
+  const ln = $('#userLastName').val().trim();
+  if(!fn && !ln) return;
+  EFarmAPI.auth.generateUsername(fn, ln)
+    .done(r => $('#userUsername').val(r.username||r))
+    .fail(() => $('#userUsername').val((fn+'_'+(ln?ln.charAt(0):'')).toLowerCase()));
+};
+
+// Calcul stats rôles après chargement
+const _origRender = EFarmUsers._renderUsers.bind(EFarmUsers);
+EFarmUsers._renderUsers = function(list) {
+  _origRender(list);
+  const count = key => list.filter(u=>u.role===key||u.role==='farm_'+key||u.role==='assistant_farm_manager'&&key==='assistant').length;
+  $('#statOwner').text(count('owner')||count('farm_owner'));
+  $('#statManager').text(count('manager'));
+  $('#statAssistant').text(count('assistant'));
+  $('#statLeader').text(count('leader'));
+  $('#statWorker').text(count('worker'));
+};
+
+/* ✅ DÉMARRAGE */
+  $(document).ready(function () {
+    if (!EFarmAuth.requireAuth()) return;
+    EFarmAuth.populateUserUI();
+    EFarmUsers.initList();   // ← manquait complètement
+  });
+</script>
+</body>
+</html>

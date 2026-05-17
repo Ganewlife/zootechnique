@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaches — eFarm</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link href="../../assets/css/theme.css" rel="stylesheet">
+  <link href="../../assets/css/app.css" rel="stylesheet">
+</head>
+<body data-page="dairy-cows">
+<div id="page-loader"><div class="text-center"><div class="spinner-border text-primary mb-2"></div><div style="font-size:.85rem;color:#6c757d">Chargement...</div></div></div>
+<div id="sidebar-overlay"></div>
+<div id="app-wrapper">
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <a href="../../index.html" class="sidebar-brand text-decoration-none"><div class="sidebar-brand-logo">🌿</div><div class="sidebar-brand-text">e<span>Farm</span></div></a>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label"><span class="label-text">Vue d'ensemble</span></div>
+      <ul class="nav flex-column px-0"><li><a class="nav-link" href="../../index.html"><i class="bi bi-speedometer2 nav-icon"></i><span class="nav-text">Dashboard</span></a></li></ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">🐄 Module Dairy</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="#dairyCowsMenu" data-bs-toggle="collapse" aria-expanded="true"><i class="bi bi-heart-pulse nav-icon"></i><span class="nav-text">Animaux & Structures</span><i class="bi bi-chevron-right nav-arrow ms-auto"></i></a>
+          <div class="collapse show" id="dairyCowsMenu"><ul class="nav flex-column nav-sub">
+            <li><a class="nav-link active" href="cows.html"><i class="bi bi-dot"></i><span class="nav-text">Vaches</span></a></li>
+            <li><a class="nav-link" href="breeds.html"><i class="bi bi-dot"></i><span class="nav-text">Races</span></a></li>
+            <li><a class="nav-link" href="barns.html"><i class="bi bi-dot"></i><span class="nav-text">Étables & Parcs</span></a></li>
+            <li><a class="nav-link" href="movements.html"><i class="bi bi-dot"></i><span class="nav-text">Mouvements</span></a></li>
+          </ul></div>
+        </li>
+        <li><a class="nav-link" href="#dairyRecordsMenu" data-bs-toggle="collapse" aria-expanded="false"><i class="bi bi-clipboard-data nav-icon"></i><span class="nav-text">Enregistrements</span><i class="bi bi-chevron-right nav-arrow ms-auto"></i></a>
+          <div class="collapse" id="dairyRecordsMenu"><ul class="nav flex-column nav-sub">
+            <li><a class="nav-link" href="milk.html"><i class="bi bi-dot"></i><span class="nav-text">Production Lait</span></a></li>
+            <li><a class="nav-link" href="weight.html"><i class="bi bi-dot"></i><span class="nav-text">Pesées</span></a></li>
+            <li><a class="nav-link" href="heat.html"><i class="bi bi-dot"></i><span class="nav-text">Chaleurs</span></a></li>
+            <li><a class="nav-link" href="insemination.html"><i class="bi bi-dot"></i><span class="nav-text">Inséminations</span></a></li>
+            <li><a class="nav-link" href="inseminator.html"><i class="bi bi-dot"></i><span class="nav-text">Inséminateurs</span></a></li>
+            <li><a class="nav-link" href="pregnancy.html"><i class="bi bi-dot"></i><span class="nav-text">Gestations</span></a></li>
+            <li><a class="nav-link" href="lactation.html"><i class="bi bi-dot"></i><span class="nav-text">Lactations</span></a></li>
+            <li><a class="nav-link" href="quarantine.html"><i class="bi bi-dot"></i><span class="nav-text">Quarantaine</span></a></li>
+            <li><a class="nav-link" href="culling.html"><i class="bi bi-dot"></i><span class="nav-text">Réforme</span></a></li>
+          </ul></div>
+        </li>
+        <li><a class="nav-link" href="inventory.html"><i class="bi bi-box-seam nav-icon"></i><span class="nav-text">Inventaire Dairy</span><span class="nav-badge">GET</span></a></li>
+      </ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">🐔 Module Poultry</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="../../pages/poultry/flocks.html"><i class="bi bi-grid-3x3 nav-icon"></i><span class="nav-text">Troupeaux</span></a></li>
+        <li><a class="nav-link" href="../../pages/poultry/eggs.html"><i class="bi bi-egg nav-icon"></i><span class="nav-text">Collecte Œufs</span></a></li>
+        <li><a class="nav-link" href="../../pages/poultry/inventory.html"><i class="bi bi-box-seam nav-icon"></i><span class="nav-text">Inventaire Poultry</span><span class="nav-badge">GET</span></a></li>
+      </ul>
+      <div class="sidebar-section-label mt-2"><span class="label-text">👥 Administration</span></div>
+      <ul class="nav flex-column px-0">
+        <li><a class="nav-link" href="../../pages/users/list.html"><i class="bi bi-people nav-icon"></i><span class="nav-text">Comptes</span></a></li>
+        <li><a class="nav-link" href="../../pages/users/roles.html"><i class="bi bi-shield-check nav-icon"></i><span class="nav-text">Rôles</span></a></li>
+      </ul>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user dropdown-toggle" data-bs-toggle="dropdown"><div class="sidebar-user-avatar" id="sidebarUserInitials">G</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebarUserName">—</div><div class="sidebar-user-role" id="sidebarUserRole">—</div></div></div>
+      <ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li></ul>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div id="main-wrapper">
+    <header id="topbar">
+      <button id="sidebar-toggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-page-title">
+        <h4 id="page-title">Registre des Vaches</h4>
+        <nav id="page-breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../index.html">Accueil</a></li><li class="breadcrumb-item">Dairy</li><li class="breadcrumb-item active">Vaches</li></ol></nav>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-search d-none d-md-block"><i class="bi bi-search search-icon"></i><input type="text" id="globalSearch" placeholder="Rechercher…"></div>
+        <div class="topbar-divider"></div>
+        <button class="topbar-btn" id="themeToggle"><i class="bi bi-moon"></i></button>
+        <div class="dropdown">
+          <div class="topbar-user" data-bs-toggle="dropdown"><div class="topbar-user-avatar" id="topbarUserInitials">G</div><span class="topbar-user-name d-none d-md-inline" id="topbarUserName">—</span></div>
+          <ul class="dropdown-menu dropdown-menu-end shadow"><li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li></ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <!-- En-tête -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+          <h5 class="fw-bold mb-1">🐄 Registre des Vaches</h5>
+          <div class="d-flex gap-2 align-items-center flex-wrap">
+            <span class="endpoint-tag method-get">GET /dairy/cows/</span>
+            <span class="endpoint-tag method-post">POST /dairy/cows/</span>
+            <span class="endpoint-tag method-put">PUT /dairy/cows/{id}/</span>
+            <span class="endpoint-tag method-delete">DELETE /dairy/cows/{id}/</span>
+          </div>
+        </div>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <span class="text-muted me-1" style="font-size:.85rem;">Total : <strong id="cowTotalCount">—</strong></span>
+          <button class="btn btn-primary" id="addCowBtn"><i class="bi bi-plus-lg me-1"></i>Nouvelle Vache</button>
+        </div>
+      </div>
+
+      <!-- Filtres -->
+      <div class="ef-card mb-3">
+        <div class="card-body py-3">
+          <div class="row g-2 align-items-end">
+            <div class="col-6 col-md-3">
+              <label class="ef-form-label mb-1">Statut</label>
+              <select class="form-select form-select-sm" id="cowStatusFilter">
+                <option value="">Tous les statuts</option>
+                <option value="alive">Vivante</option>
+                <option value="dead">Décédée</option>
+                <option value="sold">Vendue</option>
+                <option value="culled">Réformée</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="ef-form-label mb-1">Sexe</label>
+              <select class="form-select form-select-sm" id="cowGenderFilter">
+                <option value="">Tous les sexes</option>
+                <option value="female">Femelle</option>
+                <option value="male">Mâle</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="ef-form-label mb-1">Catégorie</label>
+              <select class="form-select form-select-sm" id="cowCategoryFilter">
+                <option value="">Toutes catégories</option>
+                <option value="dairy_cow">Vache laitière</option>
+                <option value="heifer">Génisse</option>
+                <option value="bull">Taureau</option>
+                <option value="calf">Veau</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <div id="exportCows"><?= EFarmExport.renderToolbar ?></div>
+              <div class="export-toolbar" id="exportCows">
+                <button class="btn btn-export-csv" data-action="export-csv"><i class="bi bi-filetype-csv"></i> CSV</button>
+                <button class="btn btn-export-excel" data-action="export-excel"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+                <button class="btn btn-export-pdf" data-action="export-pdf"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="ef-card">
+        <div class="card-body p-0">
+          <div id="cowTableWrap" class="ef-table-wrap">
+            <table class="table ef-table mb-0" id="cowsTable">
+              <thead>
+                <tr>
+                  <th>Tag</th><th>Nom</th><th>Race</th><th>Sexe</th>
+                  <th>Naissance</th><th>Statut</th><th>Catégorie</th>
+                  <th class="text-end">Poids</th><th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cowsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="main-footer">
+      <div class="d-flex align-items-center gap-2"><span class="footer-brand">eFarm</span><span class="footer-text">© 2025 · Dairy Module</span></div>
+      <span class="footer-version">v1.0.0</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ══ MODAL VACHE ══ -->
+<div class="modal fade" id="cowModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-cow me-2"></i><span id="cowModalTitle">Ajouter une Vache</span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="cowForm" novalidate>
+          <div class="ef-section-divider">Identification</div>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="ef-form-label required">Tag / Numéro</label>
+              <input type="text" class="form-control" name="tag_number" placeholder="C-001" required>
+              <div class="invalid-feedback">Tag requis.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="ef-form-label">Nom</label>
+              <input type="text" class="form-control" name="name" placeholder="Marguerite">
+            </div>
+            <div class="col-md-3">
+              <label class="ef-form-label required">Race</label>
+              <select class="form-select" name="breed" id="cowBreed" required><option value="">—</option></select>
+              <div class="invalid-feedback">Race requise.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="ef-form-label required">Sexe</label>
+              <select class="form-select" name="gender" required>
+                <option value="">—</option><option value="female">♀ Femelle</option><option value="male">♂ Mâle</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-md-3">
+              <label class="ef-form-label">Date de naissance</label>
+              <input type="date" class="form-control" name="date_of_birth">
+            </div>
+            <div class="col-md-3">
+              <label class="ef-form-label">Catégorie</label>
+              <select class="form-select" name="category">
+                <option value="">—</option>
+                <option value="dairy_cow">Vache laitière</option>
+                <option value="heifer">Génisse</option>
+                <option value="bull">Taureau</option>
+                <option value="calf">Veau</option>
+                <option value="steer">Bouvillon</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="ef-form-label">Poids actuel (kg)</label>
+              <input type="number" class="form-control" name="current_weight" step="0.1" placeholder="520">
+            </div>
+            <div class="col-md-3">
+              <label class="ef-form-label">Statut</label>
+              <select class="form-select" name="status">
+                <option value="alive">Vivante</option><option value="dead">Décédée</option>
+                <option value="sold">Vendue</option><option value="culled">Réformée</option>
+              </select>
+            </div>
+          </div>
+          <div class="ef-section-divider">Informations complémentaires</div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="ef-form-label">Date d'introduction</label>
+              <input type="date" class="form-control" name="date_introduced_to_farm">
+            </div>
+            <div class="col-md-4">
+              <label class="ef-form-label">Source / Origine</label>
+              <input type="text" class="form-control" name="origin" placeholder="Élevage de provenance">
+            </div>
+            <div class="col-md-4">
+              <label class="ef-form-label">Vache mère (Tag)</label>
+              <input type="text" class="form-control" name="sire" placeholder="C-000">
+            </div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-12">
+              <label class="ef-form-label">Notes / Observations</label>
+              <textarea class="form-control" name="notes" rows="2" placeholder="Informations supplémentaires..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="submit" form="cowForm" class="btn btn-primary" id="saveCowBtn">
+          <i class="bi bi-check-lg me-1"></i>Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/api.js"></script>
+<script src="../../assets/js/export.js"></script>
+<script src="../../assets/js/modules/auth.js"></script>
+<script src="../../assets/js/modules/dashboard.js"></script>
+<script src="../../assets/js/modules/dairy.js"></script>
+<script>
+window.EFarmDairyRecords = {initMilk(){},initWeight(){},initHeat(){},initInsemination(){},initInseminator(){},initPregnancy(){},initLactation(){},initQuarantine(){},initCulling(){}};
+window.EFarmDairyInventory={init(){}};
+window.EFarmPoultry={initFlocks(){},initHousing(){},initEggs(){},initBreeds(){},initMovements(){},initInspections(){},initSources(){}};
+window.EFarmPoultryInventory={init(){}};
+window.EFarmUsers={initList(){},initRoles(){}};
+</script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
